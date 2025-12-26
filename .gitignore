@@ -1,4 +1,4 @@
-./other
-./*.log
-./*.aux
-./*.toc
+other/
+*.log
+*.aux
+*.toc
