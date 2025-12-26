@@ -1,0 +1,27 @@
+\babel@toc {french}{}\relax 
+\contentsline {section}{\numberline {1}\textcolor {myCyan}{I. L'Histoire de $\pi $}}{2}{}%
+\contentsline {subsection}{\numberline {1.1}\textcolor {myCyan}{1. Antiquité (Babyloniens, Égyptiens)}}{2}{}%
+\contentsline {subsection}{\numberline {1.2}\textcolor {myCyan}{2. Archimède et l'approximation de $\pi $}}{2}{}%
+\contentsline {subsection}{\numberline {1.3}\textcolor {myCyan}{3. Mathématiciens arabes et européens}}{2}{}%
+\contentsline {subsection}{\numberline {1.4}\textcolor {myCyan}{4. Calcul moderne de $\pi $ avec les ordinateurs}}{2}{}%
+\contentsline {section}{\numberline {2}\textcolor {myCyan}{II. Définition du nombre $\pi $}}{3}{}%
+\contentsline {section}{\numberline {3}\textcolor {myCyan}{III. Méthodes de calcul de $\pi $}}{3}{}%
+\contentsline {subsection}{\numberline {3.1}\textcolor {myCyan}{1. Méthodes géométriques}}{3}{}%
+\contentsline {subsection}{\numberline {3.2}\textcolor {myCyan}{2. Séries mathématiques}}{3}{}%
+\contentsline {subsection}{\numberline {3.3}\textcolor {myCyan}{3. Méthodes probabilistes}}{3}{}%
+\contentsline {subsection}{\numberline {3.4}\textcolor {myCyan}{4. Calcul de $\pi $ avec la programmation}}{4}{}%
+\contentsline {subsubsection}{\numberline {3.4.1}Python (Méthode Monte-Carlo)}{4}{}%
+\contentsline {subsubsection}{\numberline {3.4.2}C++ (Formule de Wallis)}{4}{}%
+\contentsline {section}{\numberline {4}\textcolor {myCyan}{IV. Propriétés mathématiques de $\pi $}}{5}{}%
+\contentsline {section}{\numberline {5}\textcolor {myCyan}{V. Applications du nombre $\pi $}}{6}{}%
+\contentsline {subsection}{\numberline {5.1}\textcolor {myCyan}{1. Dans l'informatique}}{6}{}%
+\contentsline {subsubsection}{\numberline {5.1.1}\textcolor {myCyan}{a) $\pi $ dans les algorithmes numériques}}{6}{}%
+\contentsline {subsubsection}{\numberline {5.1.2}\textcolor {myCyan}{b) $\pi $ et la programmation scientifique}}{6}{}%
+\contentsline {subsubsection}{\numberline {5.1.3}\textcolor {myCyan}{c) $\pi $ dans l'infographie et les jeux vidéo}}{6}{}%
+\contentsline {subsubsection}{\numberline {5.1.4}\textcolor {myCyan}{d) $\pi $ en traitement du signal et des images}}{6}{}%
+\contentsline {subsubsection}{\numberline {5.1.5}\textcolor {myCyan}{e) $\pi $ et les systèmes embarqués}}{7}{}%
+\contentsline {subsubsection}{\numberline {5.1.6}\textcolor {myCyan}{f) $\pi $ dans les simulations informatiques}}{7}{}%
+\contentsline {subsubsection}{\numberline {5.1.7}\textcolor {myCyan}{g) $\pi $ dans l'intelligence artificielle}}{7}{}%
+\contentsline {subsubsection}{\numberline {5.1.8}\textcolor {myCyan}{h) $\pi $ et la visualisation de données}}{7}{}%
+\contentsline {subsubsection}{\numberline {5.1.9}\textcolor {myCyan}{i) $\pi $ et les langages de programmation}}{7}{}%
+\contentsline {subsection}{\numberline {5.2}\textcolor {myCyan}{2. Dans la physique}}{7}{}%

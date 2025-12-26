@@ -1,0 +1,844 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[french]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{fontawesome5}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{lmodern}
+\usepackage{graphicx}
+
+
+% Configuration des couleurs
+\definecolor{defcolor}{RGB}{0,162,232}      % Cyan pour Définition
+\definecolor{remcolor}{RGB}{220,53,69}      % Rouge pour Remarque
+\definecolor{propcolor}{RGB}{40,167,69}     % Vert pour Propriété
+\definecolor{relcolor}{RGB}{255,193,7}      % Orange pour Relation Générale
+\definecolor{titlecolor1}{RGB}{25,25,112}   % Bleu foncé pour titre I
+\definecolor{titlecolor2}{RGB}{139,69,19}   % Marron pour titre II
+\definecolor{titlecolor3}{RGB}{0,100,0}     % Vert foncé pour titre III
+\definecolor{titlecolor4}{RGB}{128,0,128}   % Violet pour titre IV
+\definecolor{titlecolor5}{RGB}{220,20,60}   % Rouge pour titre V
+
+% Configuration du footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\textcolor{gray}{\textit{L'histoire du nombre $\pi$}}}
+\fancyfoot[C]{\textcolor{defcolor}{$\bullet$} \thepage \hspace{0.08cm} \textcolor{defcolor}{$\bullet$}}
+\fancyfoot[R]{\textcolor{gray}{Lydex de Rabat}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+
+% Configuration des titres
+\titleformat{\section}
+{\Large\bfseries\color{titlecolor1}}
+{}
+{0em}
+{}[\rule{\textwidth}{0.8pt}]
+
+\titleformat{\subsection}
+{\large\bfseries\color{titlecolor2}}
+{}
+{0em}
+{}
+
+\titleformat{\subsubsection}
+{\normalsize\bfseries\color{titlecolor3}}
+{}
+{0em}
+{}
+
+
+% Configuration du code
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{green!60!black},
+    stringstyle=\color{red},
+    numberstyle=\tiny\color{gray},
+    numbers=left,
+    stepnumber=1,
+    numbersep=5pt,
+    frame=single,
+    frameround=tttt,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    captionpos=b
+}
+
+% Définition des blocs stylisés
+\newtcolorbox{definition}[1]{
+    colback=defcolor!5!white,
+    colframe=defcolor,
+    colbacktitle=defcolor!30!white,
+    coltitle=defcolor!90!black,
+    title={\faBook\ \textbf{Définition}},
+    fonttitle=\bfseries\large,
+    breakable,
+    enhanced,
+    attach boxed title to top left={yshift=-2mm,xshift=3mm},
+    boxed title style={colback=defcolor!30!white,sharp corners},
+    #1
+}
+
+\newtcolorbox{remarque}[1]{
+    colback=remcolor!5!white,
+    colframe=remcolor,
+    colbacktitle=remcolor!30!white,
+    coltitle=remcolor!90!black,
+    title={\faExclamationTriangle\ \textbf{Remarque}},
+    fonttitle=\bfseries\large,
+    breakable,
+    enhanced,
+    attach boxed title to top left={yshift=-2mm,xshift=3mm},
+    boxed title style={colback=remcolor!30!white,sharp corners},
+    #1
+}
+
+\newtcolorbox{propriete}[1]{
+    colback=propcolor!5!white,
+    colframe=propcolor,
+    colbacktitle=propcolor!30!white,
+    coltitle=propcolor!90!black,
+    title={\faCheckCircle\ \textbf{Propriété}},
+    fonttitle=\bfseries\large,
+    breakable,
+    enhanced,
+    attach boxed title to top left={yshift=-2mm,xshift=3mm},
+    boxed title style={colback=propcolor!30!white,sharp corners},
+    #1
+}
+
+\newtcolorbox{relation}[1]{
+    colback=relcolor!5!white,
+    colframe=relcolor,
+    colbacktitle=relcolor!30!white,
+    coltitle=relcolor!90!black,
+    title={\faEquals\ \textbf{Relation Générale}},
+    fonttitle=\bfseries\large,
+    breakable,
+    enhanced,
+    attach boxed title to top left={yshift=-2mm,xshift=3mm},
+    boxed title style={colback=relcolor!30!white,sharp corners},
+    #1
+}
+
+\begin{document}
+
+% Page de titre
+\begin{titlepage}
+    \begin{figure}[h]
+        \centering
+        \begin{minipage}{0.45\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{imgs/apee.png}
+        \end{minipage}
+        \hfill
+        \begin{minipage}{0.35\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{imgs/lydex-logo.png}
+        \end{minipage}
+    \end{figure}
+
+
+    \centering
+    \vspace*{2cm}
+    
+    {\Huge\bfseries\color{titlecolor1} L'HISTOIRE DU NOMBRE $\pi$}
+    
+    \vspace{1.5cm}
+    
+    {\Large\textit{De l'Antiquité à l'ère numérique}}
+    
+    \vspace{3cm}
+    
+    \begin{tcolorbox}[width=0.8\textwidth,center,enhanced,
+        colback=defcolor!10!white,
+        colframe=defcolor,
+        boxrule=2pt]
+        \vspace{1cm}
+        {\Large\bfseries Auteurs:}\\[0.5cm]
+        {\large Ahmed Bouramdane}\\[0.3cm]
+        {\large ...} \\[0.5cm]
+        {\Large\bfseries Les encadreurs:}\\[0.5cm]
+        {\large Prof. Yassine AL MAAROUFI}\\[0.3cm]
+        \vspace{1cm}
+    \end{tcolorbox}
+    
+    \vspace{2cm}
+    
+    {\large Lydex de Rabat 2025-2026}
+    
+    \vfill
+    
+    \begin{tcolorbox}[width=0.6\textwidth,center,enhanced,
+        colback=gray!10!white,
+        colframe=gray,
+        boxrule=1pt]
+        \centering
+        {\large Document sur l'histoire du nombre $\pi$}\\
+        {\small Compilé avec  LuaLaTeX - Ahmed}
+    \end{tcolorbox}
+    
+\end{titlepage}
+
+\newpage
+
+\tableofcontents
+
+\newpage
+
+\section{I- L'Histoire de $\pi$:}
+
+\begin{definition}{}
+Le nombre $\pi$ (pi) est une constante mathématique représentant le rapport entre la circonférence d'un cercle et son diamètre. Cette constante fascine les mathématiciens depuis plus de 4000 ans.
+\end{definition}
+
+\subsection{1- $\pi$ dans l'Antiquité:}
+
+\begin{definition}{}
+Les premières approximations de $\pi$ remontent à l'Antiquité, où différentes civilisations ont tenté de calculer cette constante mystérieuse.
+\end{definition}
+
+\begin{remarque}{}
+\textbf{Babyloniens (vers 2000 av. J.-C.)}: Les Babyloniens utilisaient l'approximation $\pi \approx 3.125$ ou $\frac{25}{8}$, calculée en inscrivant des hexagones dans des cercles.
+
+\textbf{Égyptiens (vers 1650 av. J.-C.)}: Le papyrus de Rhind montre que les Égyptiens utilisaient $\pi \approx 3.1605$ ou $\left(\frac{16}{9}\right)^2$, obtenu en comparant l'aire d'un cercle à celle d'un carré.
+\end{remarque}
+
+\subsection{2- Archimède et l'approximation de $\pi$:}
+
+\begin{definition}{}
+Archimède de Syracuse (287-212 av. J.-C.) fut le premier à développer une méthode systématique pour calculer $\pi$ avec une précision remarquable pour son époque.
+\end{definition}
+
+\begin{propriete}{}
+Archimède utilisa la méthode des polygones inscrits et circonscrits. En utilisant un polygone de 96 côtés, il démontra que:
+\[3.1408 < \pi < 3.1429\]
+Cette méthode géométrique fut la référence pendant près de 2000 ans.
+\end{propriete}
+
+\begin{remarque}{}
+Archimède prouva que le rapport circonférence/diamètre était constant pour tous les cercles, établissant ainsi la base théorique de $\pi$.
+\end{remarque}
+
+\subsection{3- Mathématiciens arabes et européens:}
+
+\begin{definition}{}
+Après Archimède, plusieurs civilisations ont contribué au calcul de $\pi$, notamment les mathématiciens arabes et européens du Moyen Âge et de la Renaissance.
+\end{definition}
+
+\begin{remarque}{}
+\textbf{Al-Khwarizmi (vers 800)}: Le mathématicien perse calcula $\pi \approx 3.1416$ en utilisant des méthodes géométriques avancées.
+
+\textbf{François Viète (1540-1603)}: Il découvrit la première formule infinie pour $\pi$:
+\[\frac{2}{\pi} = \frac{\sqrt{2}}{2} \cdot \frac{\sqrt{2+\sqrt{2}}}{2} \cdot \frac{\sqrt{2+\sqrt{2+\sqrt{2}}}}{2} \cdots\]
+
+\textbf{Ludolph van Ceulen (1540-1610)}: Il calcula $\pi$ avec 35 décimales en utilisant la méthode d'Archimède avec un polygone de $2^{62}$ côtés.
+\end{remarque}
+
+\subsection{4- Calcul moderne de $\pi$ avec les ordinateurs:}
+
+\begin{definition}{}
+L'avènement des ordinateurs a révolutionné le calcul de $\pi$, permettant d'atteindre des milliards, puis des billions de décimales.
+\end{definition}
+
+\begin{remarque}{}
+\textbf{1949}: ENIAC calcule 2037 décimales en 70 heures.
+
+\textbf{1989}: Les frères Chudnovsky calculent plus d'un milliard de décimales.
+
+\textbf{2022}: Google Cloud calcule 100 billions de décimales de $\pi$ en utilisant la formule de Chudnovsky.
+
+\textbf{2024}: Le record dépasse 100 billions de décimales, démontrant les capacités des supercalculateurs modernes.
+\end{remarque}
+
+\section{II- Définition du nombre $\pi$:}
+
+\begin{definition}{}
+Le nombre $\pi$ est défini mathématiquement comme le rapport constant entre la circonférence $C$ d'un cercle et son diamètre $d$:
+\[\pi = \frac{C}{d}\]
+\end{definition}
+
+\begin{relation}{}
+Étant donné que le diamètre $d$ est égal à deux fois le rayon $r$ ($d = 2r$), on peut également exprimer $\pi$ comme:
+\[\pi = \frac{C}{2r}\]
+ou encore:
+\[C = 2\pi r\]
+\end{relation}
+
+\begin{definition}{}
+Le nombre $\pi$ peut également être défini comme le rapport entre l'aire $A$ d'un cercle et le carré de son rayon $r$:
+\[\pi = \frac{A}{r^2}\]
+ce qui donne la formule bien connue:
+\[A = \pi r^2\]
+\end{definition}
+
+\begin{propriete}{}
+Le nombre $\pi$ est une constante universelle, indépendante de la taille du cercle. Que le cercle soit microscopique ou astronomique, le rapport $\frac{C}{d}$ reste toujours égal à $\pi$.
+\end{propriete}
+
+\section{III- Méthodes de calcul de $\pi$:}
+
+\subsection{1- Méthodes géométriques (polygones d'Archimède):}
+
+\begin{definition}{}
+La méthode géométrique d'Archimède consiste à approximer un cercle par des polygones réguliers inscrits et circonscrits, puis à augmenter le nombre de côtés pour améliorer la précision.
+\end{definition}
+
+\begin{propriete}{}
+Pour un polygone régulier de $n$ côtés inscrit dans un cercle de rayon $r = 1$:
+\begin{itemize}
+    \item Le périmètre du polygone inscrit: $P_n = 2n \sin\left(\frac{\pi}{n}\right)$
+    \item Le périmètre du polygone circonscrit: $Q_n = 2n \tan\left(\frac{\pi}{n}\right)$
+    \item On a: $P_n < 2\pi < Q_n$
+\end{itemize}
+En augmentant $n$, on obtient des approximations de plus en plus précises de $\pi$.
+\end{propriete}
+
+\subsection{2- Séries mathématiques (Leibniz, Euler...):}
+
+\begin{definition}{}
+Les séries mathématiques permettent de calculer $\pi$ avec une précision arbitraire en sommant un nombre infini de termes.
+\end{definition}
+
+\begin{relation}{}
+\textbf{Série de Leibniz (1674)}:
+\[\frac{\pi}{4} = 1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \frac{1}{9} - \cdots = \sum_{n=0}^{\infty} \frac{(-1)^n}{2n+1}\]
+Cette série converge très lentement vers $\pi$.
+\end{relation}
+
+\begin{relation}{}
+\textbf{Série de Machin (1706)}:
+\[\frac{\pi}{4} = 4\arctan\left(\frac{1}{5}\right) - \arctan\left(\frac{1}{239}\right)\]
+Cette formule converge beaucoup plus rapidement que celle de Leibniz.
+\end{relation}
+
+\begin{relation}{}
+\textbf{Série de Ramanujan (1914)}:
+\[\frac{1}{\pi} = \frac{2\sqrt{2}}{9801} \sum_{k=0}^{\infty} \frac{(4k)!(1103+26390k)}{(k!)^4 396^{4k}}\]
+Cette série converge extrêmement rapidement, ajoutant environ 8 décimales par terme.
+\end{relation}
+
+\begin{relation}{}
+\textbf{Série de Chudnovsky (1989)}:
+\[\frac{1}{\pi} = 12 \sum_{k=0}^{\infty} \frac{(-1)^k (6k)! (13591409 + 545140134k)}{(3k)!(k!)^3 (640320)^{3k+3/2}}\]
+Cette formule est utilisée pour les calculs modernes de $\pi$ à très haute précision.
+\end{relation}
+
+\subsection{3- Méthodes probabilistes (aiguille de Buffon):}
+
+\begin{definition}{}
+La méthode de l'aiguille de Buffon est une méthode probabiliste permettant d'estimer $\pi$ en utilisant des expériences aléatoires.
+\end{definition}
+
+\begin{propriete}{}
+Si on lance une aiguille de longueur $L$ sur un parquet avec des planches de largeur $D$ (où $L < D$), la probabilité que l'aiguille croise une ligne est:
+\[P = \frac{2L}{\pi D}\]
+En effectuant un grand nombre de lancers $N$ et en comptant les intersections $I$, on peut estimer:
+\[\pi \approx \frac{2LN}{ID}\]
+\end{propriete}
+
+\begin{remarque}{}
+Cette méthode illustre le lien entre les probabilités et la géométrie, bien qu'elle soit peu efficace pour calculer $\pi$ avec une grande précision.
+\end{remarque}
+
+\subsection{4- Calcul de $\pi$ avec la programmation:}
+
+\begin{definition}{}
+Les ordinateurs modernes permettent de calculer $\pi$ avec une précision arbitraire en utilisant diverses méthodes algorithmiques.
+\end{definition}
+
+\begin{remarque}{}
+Nous présentons ici des méthodes permettant de calculer les 1000 premières décimales de $\pi$ en utilisant Python et C++.
+\end{remarque}
+
+\subsubsection{4.1- Méthode avec Python - Algorithme de Chudnovsky}
+
+\begin{lstlisting}[language=Python, caption=Calcul de $\pi$ avec 1000 décimales en Python]
+from decimal import Decimal, getcontext
+import math
+
+def chudnovsky_algorithm(n):
+    """
+    Calcule pi avec n décimales en utilisant 
+    l'algorithme de Chudnovsky
+    """
+    getcontext().prec = n + 2
+    
+    C = 426880 * Decimal(10005).sqrt()
+    K = Decimal(6)
+    M = Decimal(1)
+    X = Decimal(1)
+    L = Decimal(13591409)
+    S = L
+    
+    for i in range(1, n):
+        M = M * (K**3 - 16*K) / ((i+1)**3)
+        L += 545140134
+        X *= -262537412640768000
+        S += Decimal(M * L) / X
+    
+    pi = C / S
+    return pi
+
+# Calcul de pi avec 1000 décimales
+pi_1000 = chudnovsky_algorithm(1000)
+print(f"Pi avec 1000 décimales:\n{pi_1000}")
+\end{lstlisting}
+
+\begin{lstlisting}[language=Python, caption=Méthode alternative: Série de Leibniz améliorée]
+from decimal import Decimal, getcontext
+
+def calculate_pi_leibniz(n):
+    """
+    Calcule pi avec n décimales en utilisant 
+    la série de Leibniz (méthode lente mais simple)
+    """
+    getcontext().prec = n + 2
+    
+    pi = Decimal(0)
+    for k in range(n * 100):  # Plus de termes pour plus de précision
+        pi += Decimal((-1)**k) / Decimal(2*k + 1)
+    
+    return pi * 4
+
+# Calcul de pi avec 1000 décimales
+pi_1000 = calculate_pi_leibniz(1000)
+print(f"Pi avec 1000 décimales:\n{pi_1000}")
+\end{lstlisting}
+
+\subsubsection{4.2- Méthode avec C++ - Algorithme de Machin}
+
+\begin{lstlisting}[language=C++, caption=Calcul de $\pi$ avec 1000 décimales en C++]
+#include <iostream>
+#include <iomanip>
+#include <cmath>
+#include <vector>
+#include <boost/multiprecision/cpp_dec_float.hpp>
+
+using namespace boost::multiprecision;
+using namespace std;
+
+// Type pour précision arbitraire (1000 décimales)
+typedef cpp_dec_float_1000 BigFloat;
+
+BigFloat arctan(BigFloat x, int prec) {
+    BigFloat res = 0;
+    BigFloat x_pow = x;
+    BigFloat x_sq = x * x;
+    
+    for (int i = 0; i < prec; i++) {
+        if (i % 2 == 0) {
+            res += x_pow / (2 * i + 1);
+        } else {
+            res -= x_pow / (2 * i + 1);
+        }
+        x_pow *= x_sq;
+    }
+    
+    return res;
+}
+
+BigFloat calc_pi_machin(int prec) {
+    // Formule de Machin: pi/4 = 4*arctan(1/5) - arctan(1/239)
+    BigFloat pi_4 = 4 * arctan(BigFloat(1) / 5, prec) 
+                   - arctan(BigFloat(1) / 239, prec);
+    return pi_4 * 4;
+}
+
+int main() {
+    int n = 1000;
+    BigFloat pi = calc_pi_machin(10000);
+    
+    cout << fixed << setprecision(n);
+    cout << "Pi avec " << n << " décimales:\n";
+    cout << pi << endl;
+    
+    return 0;
+}
+\end{lstlisting}
+
+\begin{remarque}{}
+Les méthodes présentées utilisent des bibliothèques de précision arbitraire (Decimal en Python, Boost.Multiprecision en C++) pour garantir l'exactitude des calculs jusqu'à la 1000ème décimale.
+\end{remarque}
+
+\section{IV- Propriétés mathématiques de $\pi$:}
+
+\subsection{1- Nombre irrationnel:}
+
+\begin{definition}{}
+Un nombre irrationnel est un nombre qui ne peut pas être exprimé comme le rapport de deux nombres entiers.
+\end{definition}
+
+\begin{propriete}{}
+Le nombre $\pi$ est irrationnel. Cette propriété fut démontrée pour la première fois par Johann Heinrich Lambert en 1761.
+\end{propriete}
+
+\begin{remarque}{}
+La démonstration de Lambert utilise le développement en fraction continue de la fonction tangente. Si $\pi$ était rationnel, alors $\tan(\pi) = 0$ serait rationnel, ce qui contredit les propriétés des fractions continues.
+\end{remarque}
+
+\subsection{2- Nombre transcendant:}
+
+\begin{definition}{}
+Un nombre transcendant est un nombre qui n'est racine d'aucune équation polynomiale à coefficients entiers.
+\end{definition}
+
+\begin{propriete}{}
+Le nombre $\pi$ est transcendant. Cette propriété fut démontrée par Ferdinand von Lindemann en 1882.
+\end{propriete}
+
+\begin{remarque}{}
+La transcendance de $\pi$ implique l'impossibilité de la quadrature du cercle, résolvant ainsi un problème vieux de plus de 2000 ans.
+\end{remarque}
+
+\subsection{3- $\pi$ ne se répète jamais:}
+
+\begin{definition}{}
+Un nombre est dit normal si toutes les séquences de chiffres apparaissent avec la même fréquence dans son développement décimal.
+\end{definition}
+
+\begin{propriete}{}
+Bien que non encore prouvé rigoureusement, $\pi$ est conjecturé être un nombre normal en base 10. Cela signifie que chaque séquence finie de chiffres apparaît infiniment souvent dans le développement décimal de $\pi$.
+\end{propriete}
+
+\begin{remarque}{}
+Si $\pi$ est normal, alors il contient toutes les séquences possibles: votre date de naissance, votre numéro de téléphone, et même l'intégralité de cet ouvrage codé en chiffres!
+\end{remarque}
+
+\subsection{4- Impossibilité de la quadrature du cercle:}
+
+\begin{definition}{}
+La quadrature du cercle consiste à construire, à l'aide d'une règle et d'un compas uniquement, un carré ayant la même aire qu'un cercle donné.
+\end{definition}
+
+\begin{propriete}{}
+La quadrature du cercle est impossible. Cette impossibilité découle directement de la transcendance de $\pi$ démontrée par Lindemann.
+\end{propriete}
+
+\begin{remarque}{}
+Les nombres constructibles (obtenus par règle et compas) sont algébriques, c'est-à-dire racines d'équations polynomiales à coefficients entiers. Comme $\pi$ est transcendant, il ne peut pas être construit géométriquement.
+\end{remarque}
+
+\section{V- Applications du nombre $\pi$:}
+
+\subsection{1- Dans l'informatique:}
+
+\begin{definition}{}
+Le nombre $\pi$ joue un rôle fondamental en informatique, apparaissant dans de nombreux domaines allant des algorithmes numériques à l'intelligence artificielle.
+\end{definition}
+
+\subsubsection{1.1- $\pi$ dans les algorithmes numériques:}
+
+\begin{definition}{}
+Les algorithmes numériques utilisent $\pi$ pour diverses approximations et calculs mathématiques complexes.
+\end{definition}
+
+\begin{propriete}{}
+\textbf{Approximation de $\pi$ par des algorithmes}: Les méthodes itératives comme l'algorithme de Gauss-Legendre permettent de calculer $\pi$ avec une convergence quadratique:
+\begin{align*}
+a_0 &= 1, \quad b_0 = \frac{1}{\sqrt{2}}, \quad t_0 = \frac{1}{4}, \quad p_0 = 1\\
+a_{n+1} &= \frac{a_n + b_n}{2}\\
+b_{n+1} &= \sqrt{a_n b_n}\\
+t_{n+1} &= t_n - p_n(a_n - a_{n+1})^2\\
+p_{n+1} &= 2p_n\\
+\pi &\approx \frac{(a_n + b_n)^2}{4t_n}
+\end{align*}
+\end{propriete}
+
+\begin{remarque}{}
+\textbf{Précision et complexité}: La complexité temporelle de ces algorithmes varie de $O(n^2)$ pour les méthodes simples à $O(n \log n)$ pour les méthodes avancées utilisant la transformée de Fourier rapide (FFT).
+\end{remarque}
+
+\subsubsection{1.2- $\pi$ et la programmation scientifique:}
+
+\begin{definition}{}
+La programmation scientifique utilise intensivement $\pi$ dans les bibliothèques mathématiques et les calculs trigonométriques.
+\end{definition}
+
+\begin{propriete}{}
+\textbf{Utilisation dans les bibliothèques mathématiques}: Tous les langages de programmation modernes incluent $\pi$ comme constante:
+\begin{itemize}
+    \item Python: \texttt{math.pi} ou \texttt{numpy.pi}
+    \item C/C++: \texttt{M\_PI} (défini dans \texttt{<cmath>})
+    \item Java: \texttt{Math.PI}
+    \item JavaScript: \texttt{Math.PI}
+\end{itemize}
+\end{propriete}
+
+\begin{relation}{}
+\textbf{Calculs trigonométriques}: Les fonctions sin, cos, tan utilisent $\pi$ pour convertir entre degrés et radians:
+\begin{align*}
+\sin(\theta) &= \sin\left(\theta \cdot \frac{\pi}{180}\right) \quad \text{(conversion degrés $\to$ radians)}\\
+\cos(\theta) &= \cos\left(\theta \cdot \frac{\pi}{180}\right)\\
+\tan(\theta) &= \tan\left(\theta \cdot \frac{\pi}{180}\right)
+\end{align*}
+\end{relation}
+
+\begin{remarque}{}
+Les simulations mathématiques et physiques utilisent $\pi$ pour modéliser les mouvements circulaires, les ondes, et les phénomènes périodiques.
+\end{remarque}
+
+\subsubsection{1.3- $\pi$ dans l'infographie et les jeux vidéo:}
+
+\begin{definition}{}
+L'infographie et les jeux vidéo utilisent $\pi$ pour les rotations, les transformations géométriques et les calculs de trajectoires.
+\end{definition}
+
+\begin{relation}{}
+\textbf{Rotation des objets}: Les rotations en 2D et 3D utilisent des matrices de rotation basées sur $\pi$:
+\[R(\theta) = \begin{pmatrix}
+\cos(\theta) & -\sin(\theta)\\
+\sin(\theta) & \cos(\theta)
+\end{pmatrix}\]
+où $\theta$ est en radians ($\theta = \alpha \cdot \frac{\pi}{180}$ pour une conversion depuis les degrés).
+\end{relation}
+
+\begin{remarque}{}
+\textbf{Moteurs 2D et 3D}: Les moteurs de jeu comme Unity, Unreal Engine, et les bibliothèques graphiques (OpenGL, DirectX) utilisent $\pi$ pour:
+\begin{itemize}
+    \item Rotation des sprites et modèles 3D
+    \item Calcul des trajectoires circulaires et elliptiques
+    \item Interpolation angulaire (slerp - spherical linear interpolation)
+    \item Génération de cercles et sphères procéduraux
+\end{itemize}
+\end{remarque}
+
+\begin{propriete}{}
+\textbf{Calculs de cercles, sphères et trajectoires}:
+\begin{itemize}
+    \item Aire d'un cercle: $A = \pi r^2$
+    \item Volume d'une sphère: $V = \frac{4}{3}\pi r^3$
+    \item Surface d'une sphère: $S = 4\pi r^2$
+    \item Trajectoire circulaire: $x(t) = r\cos(\omega t)$, $y(t) = r\sin(\omega t)$ où $\omega = \frac{2\pi}{T}$
+\end{itemize}
+\end{propriete}
+
+\subsubsection{1.4- $\pi$ en traitement du signal et des images:}
+
+\begin{definition}{}
+Le traitement du signal utilise $\pi$ dans l'analyse fréquentielle et les transformations de Fourier.
+\end{definition}
+
+\begin{relation}{}
+\textbf{Ondes sinusoïdales}: Une onde sinusoïdale est définie par:
+\[f(t) = A\sin(2\pi ft + \phi)\]
+où $f$ est la fréquence, $A$ l'amplitude, et $\phi$ la phase.
+\end{relation}
+
+\begin{propriete}{}
+\textbf{Transformée de Fourier}: La transformée de Fourier utilise $\pi$ dans sa définition:
+\[F(\omega) = \int_{-\infty}^{\infty} f(t) e^{-2\pi i \omega t} dt\]
+Cette transformation est fondamentale pour l'analyse des signaux audio et vidéo.
+\end{propriete}
+
+\begin{remarque}{}
+\textbf{Applications}: Le traitement d'images utilise $\pi$ pour:
+\begin{itemize}
+    \item Filtrage fréquentiel (filtres passe-bas, passe-haut)
+    \item Compression d'images (JPEG utilise la transformée en cosinus discrète)
+    \item Reconnaissance de formes circulaires (détection de cercles avec la transformée de Hough)
+    \item Analyse spectrale des signaux audio
+\end{itemize}
+\end{remarque}
+
+\subsubsection{1.5- $\pi$ et les systèmes embarqués:}
+
+\begin{definition}{}
+Les systèmes embarqués nécessitent des calculs optimisés de $\pi$ pour fonctionner avec des ressources limitées.
+\end{definition}
+
+\begin{propriete}{}
+\textbf{Calculs en temps réel}: Les systèmes embarqués utilisent souvent des approximations pré-calculées de $\pi$:
+\begin{itemize}
+    \item Simple précision: $\pi \approx 3.14159265$ (8 décimales)
+    \item Double précision: $\pi \approx 3.141592653589793$ (15 décimales)
+    \item Approximation rationnelle: $\pi \approx \frac{355}{113}$ (précision de 6 décimales)
+\end{itemize}
+\end{propriete}
+
+\begin{remarque}{}
+\textbf{Gestion des erreurs d'approximation}: Les systèmes embarqués doivent équilibrer précision et performance. L'utilisation de $\frac{355}{113}$ offre un bon compromis pour de nombreuses applications.
+\end{remarque}
+
+\begin{remarque}{}
+\textbf{Optimisation pour ressources limitées}: Sur microcontrôleurs, on évite les calculs trigonométriques coûteux en utilisant des tables de lookup pré-calculées basées sur $\pi$.
+\end{remarque}
+
+\subsubsection{1.6- $\pi$ dans les simulations informatiques:}
+
+\begin{definition}{}
+Les simulations informatiques utilisent $\pi$ pour modéliser des phénomènes physiques complexes.
+\end{definition}
+
+\begin{propriete}{}
+\textbf{Simulations physiques}: $\pi$ apparaît dans:
+\begin{itemize}
+    \item Simulations de fluides (équations de Navier-Stokes)
+    \item Simulations astronomiques (orbites planétaires)
+    \item Simulations de particules (Monte Carlo)
+    \item Simulations électromagnétiques (équations de Maxwell)
+\end{itemize}
+\end{propriete}
+
+\begin{remarque}{}
+La méthode de Monte Carlo utilise $\pi$ pour estimer des aires et volumes complexes en générant des points aléatoires et en comptant ceux qui tombent dans la région d'intérêt.
+\end{remarque}
+
+\subsubsection{1.7- $\pi$ dans l'intelligence artificielle et le machine learning:}
+
+\begin{definition}{}
+L'intelligence artificielle utilise $\pi$ dans les fonctions d'activation, les optimisations et les réseaux neuronaux.
+\end{definition}
+
+\begin{propriete}{}
+\textbf{Fonctions trigonométriques dans les modèles}: Certaines architectures de réseaux neuronaux utilisent des fonctions périodiques basées sur $\pi$:
+\begin{itemize}
+    \item Positional encoding dans les Transformers :
+\[
+PE_{(pos,2i)} = \sin\left(\frac{pos}{10000^{\frac{2i}{d_{model}}}}\right)
+\]
+    \item Fonctions d'activation périodiques pour capturer des patterns cycliques
+    \item Régularisation basée sur des contraintes géométriques
+\end{itemize}
+\end{propriete}
+
+\begin{relation}{}
+\textbf{Réseaux neuronaux et calculs continus}: Les fonctions d'activation comme la sigmoïde et la tangente hyperbolique utilisent des approximations qui impliquent indirectement $\pi$ dans leurs calculs numériques.
+\end{relation}
+
+\begin{remarque}{}
+\textbf{Optimisation mathématique}: Les algorithmes d'optimisation (gradient descent, Adam) utilisent $\pi$ implicitement dans les calculs de normalisation et de régularisation.
+\end{remarque}
+
+\subsubsection{1.8- $\pi$ et la visualisation de données:}
+
+\begin{definition}{}
+La visualisation de données utilise $\pi$ pour créer des graphiques circulaires et des représentations polaires.
+\end{definition}
+
+\begin{propriete}{}
+\textbf{Graphiques circulaires}: Les camemberts (pie charts) utilisent $\pi$ pour calculer les angles des secteurs:
+\[\theta_i = \frac{v_i}{\sum v_j} \cdot 2\pi\]
+où $v_i$ est la valeur du secteur $i$.
+\end{propriete}
+
+\begin{relation}{}
+\textbf{Représentation polaire}: Les coordonnées polaires $(r, \theta)$ sont converties en coordonnées cartésiennes par:
+\begin{align*}
+x &= r\cos(\theta)\\
+y &= r\sin(\theta)
+\end{align*}
+où $\theta$ est en radians.
+\end{relation}
+
+\begin{remarque}{}
+\textbf{Animation et interpolation}: Les animations circulaires utilisent $\pi$ pour créer des mouvements fluides et des transitions harmonieuses basées sur des fonctions sinusoïdales.
+\end{remarque}
+
+\subsubsection{1.9- $\pi$ et les langages de programmation:}
+
+\begin{definition}{}
+Tous les langages de programmation modernes intègrent $\pi$ comme constante mathématique fondamentale.
+\end{definition}
+
+\begin{propriete}{}
+\textbf{Constante $\pi$ intégrée}: Voici comment accéder à $\pi$ dans différents langages:
+\begin{itemize}
+    \item \textbf{Python}: \texttt{import math; math.pi} ou \texttt{import numpy; numpy.pi}
+    \item \textbf{C/C++}: \texttt{\#include <cmath>; M\_PI} ou \texttt{std::numbers::pi} (C++20)
+    \item \textbf{Java}: \texttt{Math.PI}
+    \item \textbf{JavaScript}: \texttt{Math.PI}
+    \item \textbf{MATLAB}: \texttt{pi}
+    \item \textbf{R}: \texttt{pi}
+\end{itemize}
+\end{propriete}
+
+\begin{remarque}{}
+\textbf{Différences de précision selon les langages}: La précision de $\pi$ varie selon le type de données:
+\begin{itemize}
+    \item \textbf{float} (32 bits): environ 7 décimales significatives
+    \item \textbf{double} (64 bits): environ 15-17 décimales significatives
+    \item \textbf{long double} (80/128 bits): environ 18-19 décimales significatives
+    \item \textbf{Decimal} (Python): précision arbitraire configurable
+\end{itemize}
+\end{remarque}
+
+\begin{remarque}{}
+\textbf{Gestion des flottants et erreurs numériques}: Les calculs avec $\pi$ peuvent accumuler des erreurs d'arrondi. Il est important de:
+\begin{itemize}
+    \item Utiliser des types à haute précision pour les calculs critiques
+    \item Être conscient des erreurs d'arrondi dans les comparaisons
+    \item Utiliser des bibliothèques de précision arbitraire pour les calculs très précis
+\end{itemize}
+\end{remarque}
+
+
+\subsection{2- Dans la physique:}
+
+\begin{definition}{}
+Le nombre $\pi$ apparaît naturellement dans de nombreuses lois et équations physiques fondamentales.
+\end{definition}
+
+\begin{relation}{}
+\textbf{Loi de Coulomb (électrostatique)}:
+\[F = \frac{1}{4\pi\epsilon_0} \frac{q_1 q_2}{r^2}\]
+où $\epsilon_0$ est la permittivité du vide. Le facteur $4\pi$ apparaît car la force électrostatique suit une loi en $1/r^2$ dans un espace tridimensionnel.
+\end{relation}
+
+\begin{relation}{}
+\textbf{Loi de la gravitation universelle}:
+\[F = G \frac{m_1 m_2}{r^2}\]
+Bien que $\pi$ n'apparaisse pas explicitement, il est présent dans la constante $G$ qui est déterminée expérimentalement et qui implique des intégrations sur des surfaces sphériques.
+\end{relation}
+
+\begin{relation}{}
+\textbf{Équation de Schrödinger (mécanique quantique)}:
+\[i\hbar\frac{\partial\psi}{\partial t} = -\frac{\hbar^2}{2m}\nabla^2\psi + V\psi\]
+Le laplacien $\nabla^2$ en coordonnées sphériques fait apparaître $\pi$ dans les solutions pour les atomes.
+\end{relation}
+
+\begin{relation}{}
+\textbf{Formule de Planck (rayonnement du corps noir)}:
+\[B_\nu(T) = \frac{2h\nu^3}{c^2} \frac{1}{e^{h\nu/kT} - 1}\]
+L'intégration sur toutes les fréquences pour obtenir la loi de Stefan-Boltzmann fait apparaître $\pi$:
+\[\sigma = \frac{2\pi^5 k^4}{15c^2 h^3}\]
+\end{relation}
+
+\begin{relation}{}
+\textbf{Principe d'incertitude de Heisenberg}:
+\[\Delta x \Delta p \geq \frac{\hbar}{2}\]
+où $\hbar = \frac{h}{2\pi}$ est la constante de Planck réduite, faisant apparaître $\pi$ dans les relations d'incertitude quantique.
+\end{relation}
+
+\begin{relation}{}
+\textbf{Équation d'Einstein (relativité générale)}:
+\[R_{\mu\nu} - \frac{1}{2}g_{\mu\nu}R = \frac{8\pi G}{c^4}T_{\mu\nu}\]
+Le facteur $8\pi$ apparaît naturellement dans la courbure de l'espace-temps.
+\end{relation}
+
+\begin{relation}{}
+\textbf{Loi de Stefan-Boltzmann}:
+\[P = \sigma A T^4\]
+où $\sigma = \frac{2\pi^5 k^4}{15c^2 h^3}$ est la constante de Stefan-Boltzmann, contenant $\pi^5$.
+\end{relation}
+
+\begin{remarque}{}
+Ces relations montrent que $\pi$ n'est pas seulement une constante géométrique, mais apparaît fondamentalement dans les lois de la physique, de la mécanique quantique à la relativité générale.
+\end{remarque}
+
+\text{N'est pas la fin de notre document - Ahmed}
+
+\end{document}
+

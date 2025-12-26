@@ -1,0 +1,362 @@
+\documentclass[a4paper,12pt]{article}
+
+% Preamble
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\geometry{a4paper, left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable, listings}
+\usepackage{fancyhdr}
+\usepackage{fontawesome5}
+%\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{listings}
+
+% Color Definitions
+\definecolor{myCyan}{RGB}{0, 150, 200}    % For Definitions
+\definecolor{myRed}{RGB}{200, 50, 50}     % For Remarks
+\definecolor{myGreen}{RGB}{50, 150, 50}   % For Properties
+\definecolor{myOrange}{RGB}{230, 140, 0}  % For General Relations
+\definecolor{lightCyan}{RGB}{240, 250, 255}
+\definecolor{lightRed}{RGB}{255, 240, 240}
+\definecolor{lightGreen}{RGB}{240, 255, 240}
+\definecolor{lightOrange}{RGB}{255, 245, 230}
+\definecolor{codebg}{RGB}{245, 245, 245}
+
+% TColorBox Definitions
+\newtcolorbox{defbox}[1][]{
+    enhanced,
+    breakable,
+    colframe=myCyan,
+    colback=lightCyan,
+    coltitle=white,
+    fonttitle=\bfseries\Large,
+    title={\faBook\space Définition},
+    #1
+}
+
+\newtcolorbox{rembox}[1][]{
+    enhanced,
+    breakable,
+    colframe=myRed,
+    colback=lightRed,
+    coltitle=white,
+    fonttitle=\bfseries\Large,
+    title={\faExclamationTriangle\space Remarque},
+    #1
+}
+
+\newtcolorbox{propbox}[1][]{
+    enhanced,
+    breakable,
+    colframe=myGreen,
+    colback=lightGreen,
+    coltitle=white,
+    fonttitle=\bfseries\Large,
+    title={\faCheckCircle\space Propriété},
+    #1
+}
+
+\newtcolorbox{relbox}[1][]{
+    enhanced,
+    breakable,
+    colframe=myOrange,
+    colback=lightOrange,
+    coltitle=white,
+    fonttitle=\bfseries\Large,
+    title={\faLink\space Relation Générale},
+    #1
+}
+
+% Code Listings Style
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{codebg},
+    commentstyle=\color{green!60!black},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{gray},
+    stringstyle=\color{purple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single,
+    rulecolor=\color{gray!30}
+}
+\lstset{style=mystyle}
+
+% Hyperref Setup
+% \hypersetup{
+%     colorlinks=true,
+%     linkcolor=black,
+%     filecolor=magenta,      
+%     urlcolor=blue,
+%     pdftitle={Histoire de Pi},
+%     pdfauthor={Auteur},
+% }
+
+% Header/Footer Setup
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{L'histoire du nombre $\pi$}
+\fancyfoot[C]{\thepage}
+\fancyfoot[R]{Lydex de Rabat}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+
+% Title Page
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    {\Huge\bfseries\color{myCyan} L'Histoire du nombre $\pi$ \par}
+    \vspace{2cm}
+    {\Large\itshape Une exploration mathématique et historique \par}
+    \vspace{3cm}
+    
+    \begin{tcolorbox}[colframe=black, colback=white, boxrule=1pt, sharp corners]
+        \centering
+        \vspace{0.5cm}
+        {\Large \textbf{Auteurs :} \par}
+        \vspace{0.5cm}
+        {\large Nom de l'Étudiant \par}
+        \vspace{0.5cm}
+        {\Large \textbf{Lycée :} \par}
+        \vspace{0.5cm}
+        {\large Lydex de Rabat \par}
+        \vspace{0.5cm}
+    \end{tcolorbox}
+    
+    \vfill
+    {\large \today \par}
+\end{titlepage}
+
+% Table of Contents
+\tableofcontents
+\newpage
+
+% Section I
+\section{\textcolor{myCyan}{I. L'Histoire de $\pi$}}
+\subsection{\textcolor{myCyan}{1. Antiquité (Babyloniens, Égyptiens)}}
+L'histoire de $\pi$ remonte à l'aube de la civilisation.
+\begin{itemize}
+    \item \textbf{Babyloniens (vers 2000 av. J.-C.)} : Ils utilisaient souvent l'approximation $\pi \approx 3 + \frac{1}{8} = 3.125$. Une tablette d'argile de Suse donne une valeur plus précise de $3.125$.
+    \item \textbf{Égyptiens (vers 1650 av. J.-C.)} : Le papyrus Rhind, écrit par le scribe Ahmès, donne une formule pour l'aire du cercle qui implique $\pi \approx (\frac{16}{9})^2 \approx 3.1605$.
+\end{itemize}
+
+\subsection{\textcolor{myCyan}{2. Archimède et l'approximation de $\pi$}}
+Archimède de Syracuse (287-212 av. J.-C.) a réalisé la première approche rigoureuse pour encadrer $\pi$. Il a utilisé des polygones réguliers inscrits et circonscrits au cercle. En augmentant le nombre de côtés jusqu'à 96, il a prouvé que :
+$$ \frac{223}{71} < \pi < \frac{22}{7} $$
+soit environ $3.1408 < \pi < 3.1429$.
+
+\subsection{\textcolor{myCyan}{3. Mathématiciens arabes et européens}}
+\begin{itemize}
+    \item \textbf{Al-Khwarizmi} et d'autres mathématiciens de l'âge d'or islamique ont affiné les calculs. Al-Kashi (XVème siècle) a calculé $2\pi$ avec 16 décimales exactes.
+    \item En Europe, \textbf{Ludolph van Ceulen} (1540-1610) a passé une grande partie de sa vie à calculer 35 décimales.
+\end{itemize}
+
+\subsection{\textcolor{myCyan}{4. Calcul moderne de $\pi$ avec les ordinateurs}}
+Avec l'avènement des ordinateurs, la course aux décimales a explosé.
+\begin{rembox}
+En 1949, l'ENIAC a calculé 2037 décimales en 70 heures. Aujourd'hui, on connaît des milliers de milliards de décimales.
+\end{rembox}
+
+\newpage
+
+% Section II
+\section{\textcolor{myCyan}{II. Définition du nombre $\pi$}}
+
+\begin{defbox}
+Le nombre $\pi$ est défini comme le rapport de la circonférence d'un cercle à son diamètre dans un plan euclidien.
+$$ \pi = \frac{C}{d} $$
+C'est une constante mathématique fondamentale, environ égale à $3.14159$.
+\end{defbox}
+
+\begin{propblock}
+$\pi$ peut aussi être défini comme le rapport de l'aire $A$ d'un disque au carré de son rayon:
+$$\pi = \frac{A}{r^2}$$
+\end{propblock}
+
+% Section III
+\section{\textcolor{myCyan}{III. Méthodes de calcul de $\pi$}}
+
+\subsection{\textcolor{myCyan}{1. Méthodes géométriques}}
+La méthode des polygones d'Archimède est la méthode géométrique classique.
+
+\subsection{\textcolor{myCyan}{2. Séries mathématiques}}
+Plusieurs séries infinies permettent de calculer $\pi$.
+\begin{relbox}
+\textbf{Série de Leibniz :}
+$$ \sum_{n=0}^{\infty} \frac{(-1)^n}{2n+1} = 1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \dots = \frac{\pi}{4} $$
+\end{relbox}
+
+\begin{relbox}
+\textbf{Série d'Euler (Problème de Bâle) :}
+$$ \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6} $$
+\end{relbox}
+
+\subsection{\textcolor{myCyan}{3. Méthodes probabilistes}}
+\begin{rembox}
+\textbf{L'aiguille de Buffon :} On lance une aiguille de longueur $l$ sur un parquet dont les lattes sont espacées de $d$ (avec $l \le d$). La probabilité que l'aiguille croise une ligne est $P = \frac{2l}{\pi d}$.
+\end{rembox}
+
+\subsection{\textcolor{myCyan}{4. Calcul de $\pi$ avec la programmation}}
+Voici des exemples de code pour calculer $\pi$ (approximation).
+
+\subsubsection{Python (Méthode Monte-Carlo)}
+\begin{lstlisting}[language=Python, caption=Calcul approximatif de Pi en Python]
+import random
+
+def calculer_pi_monte_carlo(nb_points=1000000):
+    """Calcule une approximation de pi par la mathode Monte-Carlo."""
+    points_dans_cercle = 0
+
+    for _ in range(nb_points):
+        # Genere un point aleatoire dans le carre [0,1]x[0,1]
+        x = random.random()
+        y = random.random()
+
+        # Verifie si le point est dans le quart de cercle unite
+        if x**2 + y**2 <= 1.0:
+            points_dans_cercle += 1
+
+    # Rapport des aires : (pi/4) approx (points dans cercle)/(points totaux)
+    approximation_pi = 4 * points_dans_cercle / nb_points
+    return approximation_pi
+
+print(f"Approximation de pi: {calculer_pi_monte_carlo(100000)}")
+\end{lstlisting}
+
+\subsubsection{C++ (Formule de Wallis)}
+\begin{lstlisting}[language=C++, caption=Calcul approximatif de Pi en C++]
+#include <iostream>
+#include <iomanip>
+
+int main() {
+    double pi = 1.0;
+    for (int i = 1; i <= 100000; i++) {
+        pi *= (2.0 * i / (2.0 * i - 1.0)) * (2.0 * i / (2.0 * i + 1.0));
+    }
+    pi *= 2.0;
+
+    std::cout << "Approximation de pi: " << std::setprecision(15) << pi << std::endl;
+    return 0;
+}
+\end{lstlisting}
+
+\newpage
+
+% Section IV
+\section{\textcolor{myCyan}{IV. Propriétés mathématiques de $\pi$}}
+
+\begin{propbox}
+\textbf{Nombre Irrationnel :} $\pi$ ne peut pas être écrit sous la forme d'une fraction $\frac{a}{b}$ où $a$ et $b$ sont des entiers. Sa représentation décimale est infinie et non périodique (prouvé par Lambert en 1761).
+\end{propbox}
+
+\begin{propblock}
+\textbf{Nombre Transcendant :} $\pi$ n'est racine d'aucun polynôme non nul à coefficients entiers (prouvé par Lindemann en 1882). Cela implique l'impossibilité de la quadrature du cercle à la règle et au compas.
+\end{propblock}
+
+\begin{propblock}
+\textbf{Non répétition :} Les décimales de $\pi$ semblent distribuées de manière aléatoire, bien que cela ne soit pas encore totalement prouvé (normalité).
+\end{propblock}
+
+\begin{tcolorbox}[colframe=myRed, colback=lightRed, title={\faTimesCircle\space Impossibilité de la quadrature du cercle}]
+La quadrature du cercle consiste à construire un carré de même aire qu'un cercle donné à l'aide d'une règle et d'un compas. Comme $\pi$ est transcendant, cette construction est impossible.
+\end{tcolorbox}
+
+\newpage
+
+% Section V
+\section{\textcolor{myCyan}{V. Applications du nombre $\pi$}}
+
+\subsection{\textcolor{myCyan}{1. Dans l'informatique}}
+
+\subsubsection{\textcolor{myCyan}{a) $\pi$ dans les algorithmes numériques}}
+\begin{defbox}[title={\faIcon{info-circle}~~Banc d'essai et Validation}]
+Le calcul de $\pi$ est crucial pour valider la puissance de calcul.
+\begin{itemize}
+    \item \textbf{Banc d'essai} : Le calcul de $\pi$ sert de test standard pour évaluer la performance, la précision et la fiabilité des processeurs et des logiciels de calcul numérique.
+    \item \textbf{Validation} : Comparer les résultats de différents algorithmes permet de valider leur exactitude.
+\end{itemize}
+\end{defbox}
+
+\subsubsection{\textcolor{myCyan}{b) $\pi$ et la programmation scientifique}}
+\begin{defbox}[title={\faIcon{code}~~Bibliothèques et Trigonométrie}]
+\begin{itemize}
+    \item \textbf{Bibliothèques mathématiques} : Toutes les bibliothèques standard (C++ `<cmath>`, Python `math`) fournissent une constante `M_PI` ou `math.pi` prédéfinie.
+    \item \textbf{Fonctions trigonométriques} : Les calculs de `sin(x)`, `cos(x)` utilisent en interne des développements en série limités par la précision de $\pi$.
+\end{itemize}
+\end{defbox}
+
+\subsubsection{\textcolor{myCyan}{c) $\pi$ dans l'infographie et les jeux vidéo}}
+\begin{defbox}[title={\faIcon{gamepad}~~Rotations et Géométrie 3D}]
+\begin{itemize}
+    \item \textbf{Rotations} : Les angles sont exprimés en radians dans les moteurs graphiques. Une rotation complète correspond à $2\pi$.
+    \item \textbf{Moteurs Physiques} : Les collisions et trajectoires paraboliques reposent sur $\pi$.
+\end{itemize}
+\end{defbox}
+
+\subsubsection{\textcolor{myCyan}{d) $\pi$ en traitement du signal et des images}}
+\begin{relbox}[title={\faIcon{wave-square}~~Transformée de Fourier}]
+$\pi$ est central dans l'analyse spectrale.
+$$X(f) = \int_{-\infty}^{\infty} x(t) e^{-i 2\pi f t} dt$$
+Essentiel pour la compression MP3, JPEG et les télécommunications.
+\end{relbox}
+
+\subsubsection{\textcolor{myCyan}{e) $\pi$ et les systèmes embarqués}}
+\begin{rembox}[title={\faIcon{microchip}~~Optimisation}]
+Dans les microcontrôleurs, on utilise des approximations comme $\frac{355}{113}$ pour des calculs rapides et économes.
+\end{rembox}
+
+\subsubsection{\textcolor{myCyan}{f) $\pi$ dans les simulations informatiques}}
+\begin{defbox}[title={\faIcon{flask}~~Modélisation}]
+Les simulations complexes (météo, aérodynamique) résolvent des équations où $\pi$ est une constante de normalisation indispensable.
+\end{defbox}
+
+\subsubsection{\textcolor{myCyan}{g) $\pi$ dans l'intelligence artificielle}}
+\begin{propbox}[title={\faIcon{brain}~~Réseaux de Neurones}]
+La loi Normale (Gaussienne) utilisée en ML contient $\pi$ : $\frac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}$.
+\end{propbox}
+
+\subsubsection{\textcolor{myCyan}{h) $\pi$ et la visualisation de données}}
+\begin{rembox}[title={\faIcon{chart-pie}~~Viz}]
+Les graphiques circulaires et les coordonnées polaires dépendent directement de $\pi$.
+\end{rembox}
+
+\subsubsection{\textcolor{myCyan}{i) $\pi$ et les langages de programmation}}
+\begin{defbox}
+\textbf{Précision} : La précision de $\pi$ dépend du type (`float` vs `double`).
+\end{defbox}
+
+\subsection{\textcolor{myCyan}{2. Dans la physique}}
+$\pi$ est omniprésent dans les lois de la physique.
+
+\begin{relbox}
+\textbf{Période d'un pendule simple :}
+$$ T = 2\pi \sqrt{\frac{L}{g}} $$
+\end{relbox}
+
+\begin{relbox}
+\textbf{Principe d'incertitude d'Heisenberg :}
+$$ \Delta x \Delta p \ge \frac{h}{4\pi} $$
+\end{relbox}
+
+\begin{relbox}
+\textbf{Constante Cosmologique :}
+L'équation du champ d'Einstein contient le terme $8\pi G$.
+\end{relbox}
+
+\end{document}
